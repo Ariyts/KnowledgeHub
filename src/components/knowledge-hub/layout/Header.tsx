@@ -2,7 +2,7 @@
 
 import { RefreshCw, Settings, Search, Download, Upload, Check, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { WorkspaceTabs } from './WorkspaceTabs';
+import { WorkspaceTabs } from '../workspace/WorkspaceTabs';
 import { useSyncStore, useUIStore, useContentStore } from '@/stores';
 import { SyncModal } from '../sync/SyncModal';
 import { GlobalSearch } from '../search/GlobalSearch';
