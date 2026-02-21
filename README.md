@@ -1,141 +1,253 @@
-# 🚀 Welcome to Z.ai Code Scaffold
+# 📚 Knowledge Hub
 
-A modern, production-ready web application scaffold powered by cutting-edge technologies, designed to accelerate your development with [Z.ai](https://chat.z.ai)'s AI-powered coding assistance.
+Универсальная база знаний с 3-колоночным интерфейсом, ручной синхронизацией через GitHub и полностью настраиваемой архитектурой.
 
-## ✨ Technology Stack
+![Knowledge Hub](https://img.shields.io/badge/React-19-blue) ![TypeScript](https://img.shields.io/badge/TypeScript-5-blue) ![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-blue)
 
-This scaffold provides a robust foundation built with:
+## ✨ Ключевые возможности
 
-### 🎯 Core Framework
-- **⚡ Next.js 16** - The React framework for production with App Router
-- **📘 TypeScript 5** - Type-safe JavaScript for better developer experience
-- **🎨 Tailwind CSS 4** - Utility-first CSS framework for rapid UI development
+- **🎯 3-слойная архитектура**: Сайдбар → Папки → Контент
+- **🔄 Ручная синхронизация**: GitHub API с вводом токена
+- **💾 Offline First**: Полная работоспособность без интернета (IndexedDB)
+- **🎨 Zero Hardcode**: Все настройки через UI
+- **🔍 Глобальный поиск**: Ctrl+K для поиска по всему содержимому
+- **🌙 Dark Mode**: Поддержка светлой и тёмной темы
+- **📱 Responsive**: Адаптивный дизайн для всех устройств
 
-### 🧩 UI Components & Styling
-- **🧩 shadcn/ui** - High-quality, accessible components built on Radix UI
-- **🎯 Lucide React** - Beautiful & consistent icon library
-- **🌈 Framer Motion** - Production-ready motion library for React
-- **🎨 Next Themes** - Perfect dark mode in 2 lines of code
-
-### 📋 Forms & Validation
-- **🎣 React Hook Form** - Performant forms with easy validation
-- **✅ Zod** - TypeScript-first schema validation
-
-### 🔄 State Management & Data Fetching
-- **🐻 Zustand** - Simple, scalable state management
-- **🔄 TanStack Query** - Powerful data synchronization for React
-- **🌐 Fetch** - Promise-based HTTP request
-
-### 🗄️ Database & Backend
-- **🗄️ Prisma** - Next-generation TypeScript ORM
-- **🔐 NextAuth.js** - Complete open-source authentication solution
-
-### 🎨 Advanced UI Features
-- **📊 TanStack Table** - Headless UI for building tables and datagrids
-- **🖱️ DND Kit** - Modern drag and drop toolkit for React
-- **📊 Recharts** - Redefined chart library built with React and D3
-- **🖼️ Sharp** - High performance image processing
-
-### 🌍 Internationalization & Utilities
-- **🌍 Next Intl** - Internationalization library for Next.js
-- **📅 Date-fns** - Modern JavaScript date utility library
-- **🪝 ReactUse** - Collection of essential React hooks for modern development
-
-## 🎯 Why This Scaffold?
-
-- **🏎️ Fast Development** - Pre-configured tooling and best practices
-- **🎨 Beautiful UI** - Complete shadcn/ui component library with advanced interactions
-- **🔒 Type Safety** - Full TypeScript configuration with Zod validation
-- **📱 Responsive** - Mobile-first design principles with smooth animations
-- **🗄️ Database Ready** - Prisma ORM configured for rapid backend development
-- **🔐 Auth Included** - NextAuth.js for secure authentication flows
-- **📊 Data Visualization** - Charts, tables, and drag-and-drop functionality
-- **🌍 i18n Ready** - Multi-language support with Next Intl
-- **🚀 Production Ready** - Optimized build and deployment settings
-- **🤖 AI-Friendly** - Structured codebase perfect for AI assistance
-
-## 🚀 Quick Start
+## 🚀 Быстрый старт
 
 ```bash
-# Install dependencies
+# Клонирование
+git clone https://github.com/YOUR_USERNAME/knowledge-hub.git
+cd knowledge-hub
+
+# Установка зависимостей
 bun install
 
-# Start development server
+# Запуск dev сервера
 bun run dev
 
-# Build for production
+# Сборка для production
 bun run build
-
-# Start production server
-bun start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to see your application running.
+## 🏗️ Архитектура
 
-## 🤖 Powered by Z.ai
+### 3-слойный интерфейс
 
-This scaffold is optimized for use with [Z.ai](https://chat.z.ai) - your AI assistant for:
+```
+┌────────────────┬───────────────────────┬────────────────────────────────┐
+│   САЙДБАР      │   ПАПКИ               │   РАБОЧАЯ ОБЛАСТЬ              │
+│   (Слой 1)     │   (Слой 2)            │   (Слой 3)                     │
+│                │                       │                                │
+│  📁 Notes      │  📂 Projects          │  Table | Grid | List           │
+│  📋 Prompts    │  📂 Archive           │                                │
+│  🔗 Resources  │  [+ New Folder]       │  ┌──────────────────────────┐  │
+│  🖥️ Commands  │                       │  │ Content items...         │  │
+│                │                       │  └──────────────────────────┘  │
+└────────────────┴───────────────────────┴────────────────────────────────┘
+```
 
-- **💻 Code Generation** - Generate components, pages, and features instantly
-- **🎨 UI Development** - Create beautiful interfaces with AI assistance  
-- **🔧 Bug Fixing** - Identify and resolve issues with intelligent suggestions
-- **📝 Documentation** - Auto-generate comprehensive documentation
-- **🚀 Optimization** - Performance improvements and best practices
+### Типы контента
 
-Ready to build something amazing? Start chatting with Z.ai at [chat.z.ai](https://chat.z.ai) and experience the future of AI-powered development!
+| Тип | Иконка | Описание | Формат |
+|-----|--------|----------|--------|
+| Folder | 📁 | Заметки | Markdown (.md) |
+| Card | 📋 | Промты, сниппеты | Название + текст + Copy |
+| Link | 🔗 | Ссылки на ресурсы | URL + описание + теги |
+| Command | 🖥️ | CLI команды | Команда + описание + Copy |
 
-## 📁 Project Structure
+## 🔄 Синхронизация с GitHub
+
+### Настройка
+
+1. Откройте Settings → Sync
+2. Укажите репозиторий в формате `owner/repo`
+3. Выберите ветку (по умолчанию `main`)
+4. Укажите базовый путь (по умолчанию `data/`)
+
+### Использование
+
+1. Нажмите кнопку **🔄 Sync** в шапке
+2. Введите GitHub Personal Access Token
+3. Нажмите **Sync Now**
+4. Изменения будут сохранены в репозиторий
+
+### Структура в репозитории
+
+```
+data/
+├── config.json                    # Глобальные настройки
+├── workspace-1/
+│   ├── _workspace.json            # Метаданные воркспейса
+│   ├── notes/
+│   │   ├── _meta.json
+│   │   └── projects/
+│   │       └── note.md
+│   ├── prompts/
+│   │   └── chatgpt/
+│   │       └── system-prompt.md
+│   └── commands/
+│       └── docker/
+│           └── rebuild.md
+```
+
+## 📦 Технологии
+
+### Core
+- **React 19** - UI Framework
+- **TypeScript 5** - Типизация
+- **Next.js 16** - Framework с App Router
+- **Zustand** - State management
+- **Dexie.js** - IndexedDB wrapper
+
+### UI
+- **Tailwind CSS 4** - Стилизация
+- **shadcn/ui** - UI компоненты
+- **Lucide React** - Иконки
+- **Framer Motion** - Анимации
+- **react-resizable-panels** - Resizable panels
+
+### Data
+- **Fuse.js** - Fuzzy search
+- **Immer** - Immutable updates
+- **Nanoid** - Генерация ID
+
+## 🚀 Деплой на GitHub Pages
+
+### Автоматический деплой через GitHub Actions
+
+1. Создайте файл `.github/workflows/deploy.yml`:
+
+```yaml
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - uses: oven-sh/setup-bun@v1
+      
+      - run: bun install
+      
+      - run: bun run build
+      
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+      
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./out
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+```
+
+2. В настройках репозитория:
+   - Перейдите в Settings → Pages
+   - Выберите Source: GitHub Actions
+
+### Ручной деплой
+
+```bash
+# Сборка проекта
+bun run build
+
+# Файлы будут в папке /out
+# Загрузите их в ветку gh-pages или используйте GitHub Pages
+```
+
+## ⌨️ Горячие клавиши
+
+| Комбинация | Действие |
+|------------|----------|
+| `Ctrl/Cmd + K` | Глобальный поиск |
+| `Ctrl/Cmd + N` | Новый элемент |
+| `Ctrl/Cmd + S` | Сохранить |
+| `Ctrl/Cmd + Shift + S` | Синхронизация |
+| `Escape` | Закрыть модалку |
+
+## 🎨 Настройки
+
+### Темы
+- Light
+- Dark  
+- System (автоматически)
+
+### Цвета
+Настройка акцентных цветов для каждого типа контента.
+
+### Редактор
+- Размер шрифта
+- Межстрочный интервал
+- Размер табуляции
+
+## 📁 Структура проекта
 
 ```
 src/
-├── app/                 # Next.js App Router pages
-├── components/          # Reusable React components
-│   └── ui/             # shadcn/ui components
-├── hooks/              # Custom React hooks
-└── lib/                # Utility functions and configurations
+├── app/
+│   ├── page.tsx              # Главная страница
+│   ├── layout.tsx            # Root layout
+│   └── globals.css           # Глобальные стили
+│
+├── components/
+│   ├── knowledge-hub/
+│   │   ├── layout/           # Layout компоненты
+│   │   ├── workspace/        # Управление воркспейсами
+│   │   ├── sync/             # Синхронизация
+│   │   ├── search/           # Поиск
+│   │   └── settings/         # Настройки
+│   └── ui/                   # shadcn/ui компоненты
+│
+├── stores/                   # Zustand stores
+│   ├── useWorkspaceStore.ts
+│   ├── useItemsStore.ts
+│   ├── useFoldersStore.ts
+│   ├── useContentStore.ts
+│   ├── useSyncStore.ts
+│   ├── useConfigStore.ts
+│   └── useUIStore.ts
+│
+├── services/
+│   └── db/
+│       └── database.ts       # Dexie IndexedDB
+│
+├── types/
+│   └── knowledge-hub.ts      # TypeScript типы
+│
+└── hooks/                    # Custom hooks
 ```
 
-## 🎨 Available Features & Components
+## 📝 Лицензия
 
-This scaffold includes a comprehensive set of modern web development tools:
-
-### 🧩 UI Components (shadcn/ui)
-- **Layout**: Card, Separator, Aspect Ratio, Resizable Panels
-- **Forms**: Input, Textarea, Select, Checkbox, Radio Group, Switch
-- **Feedback**: Alert, Toast (Sonner), Progress, Skeleton
-- **Navigation**: Breadcrumb, Menubar, Navigation Menu, Pagination
-- **Overlay**: Dialog, Sheet, Popover, Tooltip, Hover Card
-- **Data Display**: Badge, Avatar, Calendar
-
-### 📊 Advanced Data Features
-- **Tables**: Powerful data tables with sorting, filtering, pagination (TanStack Table)
-- **Charts**: Beautiful visualizations with Recharts
-- **Forms**: Type-safe forms with React Hook Form + Zod validation
-
-### 🎨 Interactive Features
-- **Animations**: Smooth micro-interactions with Framer Motion
-- **Drag & Drop**: Modern drag-and-drop functionality with DND Kit
-- **Theme Switching**: Built-in dark/light mode support
-
-### 🔐 Backend Integration
-- **Authentication**: Ready-to-use auth flows with NextAuth.js
-- **Database**: Type-safe database operations with Prisma
-- **API Client**: HTTP requests with Fetch + TanStack Query
-- **State Management**: Simple and scalable with Zustand
-
-### 🌍 Production Features
-- **Internationalization**: Multi-language support with Next Intl
-- **Image Optimization**: Automatic image processing with Sharp
-- **Type Safety**: End-to-end TypeScript with Zod validation
-- **Essential Hooks**: 100+ useful React hooks with ReactUse for common patterns
-
-## 🤝 Get Started with Z.ai
-
-1. **Clone this scaffold** to jumpstart your project
-2. **Visit [chat.z.ai](https://chat.z.ai)** to access your AI coding assistant
-3. **Start building** with intelligent code generation and assistance
-4. **Deploy with confidence** using the production-ready setup
+MIT License
 
 ---
 
-Built with ❤️ for the developer community. Supercharged by [Z.ai](https://chat.z.ai) 🚀
+Built with ❤️ using React, TypeScript, and Tailwind CSS
