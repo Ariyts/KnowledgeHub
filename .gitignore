@@ -50,5 +50,5 @@ server.log
 # Skills directory
 /skills/
 
-# Local database
-db/
+# Local database (root level only)
+/db/
